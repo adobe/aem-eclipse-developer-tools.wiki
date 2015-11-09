@@ -10,6 +10,6 @@
 * Create a tag in git: `git tag -a -m 'Tagged $NEWVERSION' aem-eclipse-developer-tools-$NEWVERSION`
 * Push changes: `git push && git push --tags`
 * Build signed release artifacts: `mvn clean install -Psign`
-* Deploy update site to eclipse.adobe.com: `cd com.adobe.granite.ide.p2update && mvn deploy`
+* Deploy update site manually to eclipse.adobe.com
 * Change version to a development one: `mvn tycho-versions:set-version -DnewVersion=($NEWVERSION+1)-SNAPHOST`
 * Commit and push changes: `git commit -am 'Set version to ($NEWVERSION+1) after release' && git push`

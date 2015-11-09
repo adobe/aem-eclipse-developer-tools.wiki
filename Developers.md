@@ -7,7 +7,7 @@
 
 * Change version to a release one: `mvn tycho-versions:set-version -DnewVersion=$NEWVERSION`
 * Commit version change: `git commit -am 'Set version to $NEWVERSION in preparation for release`
-* Create a tag in git: `git tag -a -m 'Taggeed $NEWVERSION' aem-eclipse-developer-tools-$NEWVERSION`
+* Create a tag in git: `git tag -a -m 'Tagged $NEWVERSION' aem-eclipse-developer-tools-$NEWVERSION`
 * Push changes: `git push && git push --tags`
 * Build signed release artifacts: `mvn clean install -Psign`
 * Deploy update site to eclipse.adobe.com: `cd com.adobe.granite.ide.p2update && mvn deploy`

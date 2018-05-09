@@ -14,3 +14,4 @@ _Note that we don't have a code signing solution in place at the moment so the p
 * Deploy update site manually to eclipse.adobe.com
 * Change version to a development one: `mvn tycho-versions:set-version -DnewVersion=($NEWVERSION+1)-SNAPHOST`
 * Commit and push changes: `git commit -am 'Set version to ($NEWVERSION+1) after release' && git push`
+* Update [Eclipse Marketplace Entry](https://marketplace.eclipse.org/content/aem-developer-tools-eclipse)

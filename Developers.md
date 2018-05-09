@@ -5,11 +5,12 @@
 
 ## Releasing a new version
 
+_Note that we don't have a code signing solution in place at the moment so the plugins are unsigned_
+
 * Change version to a release one: `mvn tycho-versions:set-version -DnewVersion=$NEWVERSION`
 * Commit version change: `git commit -am 'Set version to $NEWVERSION in preparation for release`
 * Create a tag in git: `git tag -a -m 'Tagged $NEWVERSION' aem-eclipse-developer-tools-$NEWVERSION`
 * Push changes: `git push && git push --tags`
-* Build signed release artifacts: `mvn clean install -Psign`
 * Deploy update site manually to eclipse.adobe.com
 * Change version to a development one: `mvn tycho-versions:set-version -DnewVersion=($NEWVERSION+1)-SNAPHOST`
 * Commit and push changes: `git commit -am 'Set version to ($NEWVERSION+1) after release' && git push`

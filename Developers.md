@@ -7,11 +7,17 @@
 
 _Note that we don't have a code signing solution in place at the moment so the plugins are unsigned_
 
-* Change version to a release one: `mvn tycho-versions:set-version -DnewVersion=$NEWVERSION`
-* Commit version change: `git commit -am 'Set version to $NEWVERSION in preparation for release`
-* Create a tag in git: `git tag -a -m 'Tagged $NEWVERSION' aem-eclipse-developer-tools-$NEWVERSION`
-* Push changes: `git push && git push --tags`
-* Deploy update site manually to eclipse.adobe.com
-* Change version to a development one: `mvn tycho-versions:set-version -DnewVersion=($NEWVERSION+1)-SNAPHOST`
-* Commit and push changes: `git commit -am 'Set version to ($NEWVERSION+1) after release' && git push`
-* Update [Eclipse Marketplace Entry](https://marketplace.eclipse.org/content/aem-developer-tools-eclipse)
+Release can be done:
+
+1. Manually, by either:
+    1. running `node ci/release.js`
+    2. running `mvn -s ci/settings.xml -Prelease clean release:prepare release:perform -DreleaseVersion=x.y.z`. 
+
+Your environment will need to have the proper GPG key/pass and OSSRH credentials.
+
+2. Automatically, by pushing a tag named `@release[-x.y.z]` where `-x.y.z` is optional and used to specify the new release version.
+
+After release, make sure to update:
+
+* Eclipse update site, which is generated from content under `/docs`
+* [Eclipse Marketplace Entry](https://marketplace.eclipse.org/content/aem-developer-tools-eclipse)

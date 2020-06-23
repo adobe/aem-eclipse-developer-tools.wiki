@@ -1,1 +1,1 @@
-https://hackerone.com/juno_hacker  hackerone
+Welcome to the aem-eclipse-developer-tools wiki!
